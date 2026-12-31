@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auni's 2027 Cozy Scrapbook ✨🐰</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Caveat (Handwriting), Fredoka (Cute Rounded), Plus Jakarta Sans (Clean Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'hand': ['Caveat', 'cursive'],
+                        'cute': ['Fredoka', 'sans-serif'],
+                        'body': ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        'paper': '#FAF6EE',
+                        'paper-dark': '#F1E9D8',
+                        'blush': '#FFD6E0',
+                        'blush-deep': '#FF7597',
+                        'sage': '#D8F3DC',
+                        'sage-deep': '#52B788',
+                        'butter': '#FFF3B0',
+                        'gold': '#F4A261',
+                        'ink': '#4A3B42',
+                        'blueprint': '#E8F4F8',
+                        'blueprint-line': '#7FB3D5',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F4ECE1;
+            /* Tekstur kertas titik & garis halus ala meja gambar arsitek */
+            background-image: 
+                linear-gradient(to right, rgba(127, 179, 213, 0.14) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(127, 179, 213, 0.14) 1px, transparent 1px);
+            background-size: 28px 28px;
+            color: #4A3B42;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Canvas Kembang Api & Konfeti */
+        #celebration-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 60;
+        }
+
+        /* Washi Tape Effect */
+        .washi-tape {
+            position: absolute;
+            height: 24px;
+            width: 90px;
+            background-color: rgba(255, 214, 224, 0.85);
+            border-left: 2px dashed rgba(255, 255, 255, 0.7);
+            border-right: 2px dashed rgba(255, 255, 255, 0.7);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+            z-index: 10;
+        }
+        .washi-sage { background-color: rgba(216, 243, 220, 0.88); }
+        .washi-butter { background-color: rgba(255, 243, 176, 0.9); }
+
+        /* Scrapbook Paper Card */
+        .scrap-card {
+            background-color: #FAF6EE;
+            background-image: radial-gradient(rgba(74, 59, 66, 0.06) 1px, transparent 0);
+            background-size: 16px 16px;
+            box-shadow: 0 10px 25px -5px rgba(74, 59, 66, 0.1), 0 4px 10px -2px rgba(74, 59, 66, 0.05);
+        }
+
+        /* Animasi Halus */
+        @keyframes gentle-float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        @keyframes flame-flicker {
+            0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+            50% { transform: scale(1.12) rotate(3deg); opacity: 0.9; }
+        }
+        @keyframes pop-in {
+            0% { transform: scale(0.85) translateY(10px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        @keyframes jar-shake {
+            0%, 100% { transform: rotate(0deg); }
+            20% { transform: rotate(-6deg); }
+            40% { transform: rotate(6deg); }
+            60% { transform: rotate(-4deg); }
+            80% { transform: rotate(4deg); }
+        }
+
+        .animate-float { animation: gentle-float 3.2s ease-in-out infinite; }
+        .animate-flame { animation: flame-flicker 0.8s ease-in-out infinite; transform-origin: center bottom; }
+        .animate-pop { animation: pop-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+        .animate-jar { animation: jar-shake 0.5s ease-in-out; }
+
+        /* Sticky Note Flip / Toggle */
+        .sticky-note {
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+        .sticky-note:hover {
+            transform: translateY(-4px) rotate(0deg) !important;
+            box-shadow: 0 12px 20px rgba(74, 59, 66, 0.14);
+        }
+
+        /* Tactile Button */
+        .tactile-btn {
+            transition: all 0.15s ease;
+            box-shadow: 0 5px 0 #D65A7A, 0 10px 18px rgba(255, 117, 151, 0.3);
+        }
+        .tactile-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #D65A7A, 0 4px 8px rgba(255, 117, 151, 0.3);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 7px; }
+        ::-webkit-scrollbar-track { background: #F4ECE1; }
+        ::-webkit-scrollbar-thumb { background: #FFD6E0; border-radius: 99px; }
+    </style>
+</head>
+<body class="font-body antialiased selection:bg-blush selection:text-ink">
+
+    <!-- Canvas Kembang Api & Konfeti -->
+    <canvas id="celebration-canvas"></canvas>
+
+    <!-- ===================================================================== -->
+    <!-- 1. LAYAR PEMBUKA (COZY CURTAIN / COVER BOOK)                          -->
+    <!-- ===================================================================== -->
+    <div id="opening-cover" class="fixed inset-0 z-50 bg-[#2C242B] flex items-center justify-center p-4 transition-all duration-700">
+        <!-- Bintang-bintang latar malam lembut -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none opacity-40">
+            <div class="absolute top-10 left-10 text-2xl animate-pulse">✨</div>
+            <div class="absolute top-24 right-14 text-xl animate-bounce">⭐</div>
+            <div class="absolute bottom-20 left-16 text-2xl animate-pulse">🌟</div>
+            <div class="absolute bottom-14 right-12 text-xl animate-bounce">✨</div>
+        </div>
+
+        <div class="max-w-md w-full scrap-card rounded-[2.2rem] p-7 sm:p-9 text-center relative border-4 border-blush shadow-2xl space-y-6">
+            <!-- Washi Tape Atas -->
+            <div class="washi-tape -top-3 left-1/2 -translate-x-1/2 -rotate-2"></div>
+
+            <div class="inline-block bg-butter border-2 border-amber-300 px-4 py-1 rounded-full text-xs font-cute font-bold tracking-wider text-amber-900">
+                EDISI JURNAL TAHUN BARU 2027 📔
+            </div>
+
+            <!-- Ilustrasi Mini Kelinci Auni & Bintang -->
+            <div class="w-28 h-28 mx-auto animate-float">
+                <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow">
+                    <!-- Telinga -->
+                    <ellipse cx="42" cy="28" rx="9" ry="22" transform="rotate(-10 42 28)" fill="#FFF" stroke="#4A3B42" stroke-width="3"/>
+                    <ellipse cx="42" cy="29" rx="4.5" ry="14" transform="rotate(-10 42 29)" fill="#FFB3C6"/>
+                    <ellipse cx="78" cy="28" rx="9" ry="22" transform="rotate(10 78 28)" fill="#FFF" stroke="#4A3B42" stroke-width="3"/>
+                    <ellipse cx="78" cy="29" rx="4.5" ry="14" transform="rotate(10 78 29)" fill="#FFB3C6"/>
+                    <!-- Rambut Pendek -->
+                    <path d="M26 68 C24 42, 96 42, 94 68 C97 82, 90 90, 85 88 L83 72 L37 72 L35 88 C30 90, 23 82, 26 68 Z" fill="#3B2F35" stroke="#4A3B42" stroke-width="2.5"/>
+                    <!-- Wajah Chubby -->
+                    <ellipse cx="60" cy="72" rx="28" ry="24" fill="#FFF8F0" stroke="#4A3B42" stroke-width="3"/>
+                    <!-- Poni -->
+                    <path d="M34 63 Q47 50 60 61 Q73 50 86 63 C82 47, 38 47, 34 63 Z" fill="#3B2F35"/>
+                    <!-- Mata -->
+                    <circle cx="49" cy="71" r="4" fill="#4A3B42"/>
+                    <circle cx="48" cy="69.5" r="1.4" fill="#FFF"/>
+                    <circle cx="71" cy="71" r="4" fill="#4A3B42"/>
+                    <circle cx="70" cy="69.5" r="1.4" fill="#FFF"/>
+                    <!-- Pipi -->
+                    <ellipse cx="41" cy="77" rx="5.5" ry="3" fill="#FF8FAB" opacity="0.65"/>
+                    <ellipse cx="79" cy="77" rx="5.5" ry="3" fill="#FF8FAB" opacity="0.65"/>
+                    <!-- Mulut + Gigi Kelinci -->
+                    <path d="M53 81 Q56.5 85 60 81 Q63.5 85 67 81" fill="none" stroke="#4A3B42" stroke-width="2.2" stroke-linecap="round"/>
+                    <rect x="56" y="82.5" width="3.6" height="4.8" rx="1.2" fill="#FFF" stroke="#4A3B42" stroke-width="1.6"/>
+                    <rect x="60.4" y="82.5" width="3.6" height="4.8" rx="1.2" fill="#FFF" stroke="#4A3B42" stroke-width="1.6"/>
+                </svg>
+            </div>
+
+            <div class="space-y-2">
+                <h1 class="font-cute text-3xl sm:text-4xl font-bold text-ink leading-tight">
+                    Auni's 2027 Cozy <br>
+                    <span class="text-blush-deep">Architect Scrapbook</span>
+                </h1>
+                <p class="font-hand text-2xl text-ink/80">
+                    "Sebuah meja kerja kecil & buku kenangan dari Oki khusus untuk si Auni 🐰💖"
+                </p>
+            </div>
+
+            <button onclick="openScrapbook()" class="tactile-btn w-full bg-blush-deep hover:bg-pink-500 text-white font-cute font-bold text-lg py-4 px-6 rounded-2xl flex items-center justify-center gap-2">
+                <span>Buka Kejutan 2027 dari Oki</span>
+                <span class="text-xl">✨</span>
+            </button>
+
+            <p class="text-[11px] font-semibold text-ink/50">
+                Pastikan volume HP/laptop nyala dikit biar makin gemoy~ 🎵
+            </p>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- KONTROL AUDIO MENGAMBANG                                              -->
+    <!-- ===================================================================== -->
+    <div class="fixed bottom-4 right-4 z-40 flex items-center gap-2">
+        <button onclick="triggerFireworksBurst()" class="bg-butter/95 backdrop-blur border-2 border-amber-300 text-amber-950 font-cute font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-lg hover:scale-105 transition-transform flex items-center gap-1.5">
+            <span>🎆</span>
+            <span>Kembang Api</span>
+        </button>
+        <button id="audio-btn" onclick="toggleAudio()" class="bg-white/95 backdrop-blur border-2 border-blush text-ink font-cute font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-full shadow-lg hover:scale-105 transition-transform flex items-center gap-1.5" title="Suara Musik Lembut">
+            <span id="audio-icon">🔊</span>
+            <span id="audio-text" class="hidden sm:inline">Suara: Nyala</span>
+        </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN WORKSPACE: MEJA KERJA ARSITEK & SCRAPBOOK 2027                   -->
+    <!-- ===================================================================== -->
+    <div id="main-desk" class="max-w-5xl mx-auto px-4 sm:px-6 pt-7 pb-28 space-y-10 opacity-0 transition-opacity duration-700">
+
+        <!-- HEADER / JUDUL SCRAPBOOK -->
+        <header class="scrap-card rounded-[2rem] p-6 sm:p-8 border-2 border-blush relative text-center space-y-3">
+            <div class="washi-tape washi-sage -top-3 left-8 -rotate-3"></div>
+            <div class="washi-tape washi-butter -top-3 right-8 rotate-3 hidden sm:block"></div>
+
+            <div class="inline-flex items-center gap-2 bg-blush/60 px-4 py-1 rounded-full text-xs font-cute font-bold text-pink-900">
+                <span>🗓️ 1 JANUARI 2027</span>
+                <span>•</span>
+                <span>UNTUK: AUNI FILZAH SAFFA</span>
+            </div>
+
+            <h1 class="font-cute text-3xl sm:text-5xl font-bold text-ink tracking-tight">
+                Happy New Year 2027, <span class="text-blush-deep">si Auni!</span> 🐰✨
+            </h1>
+
+            <p class="font-hand text-2xl sm:text-3xl text-ink/85 max-w-2xl mx-auto leading-snug">
+                Selamat datang di tahun baru! Meja kerja arsitek & buku kenangan ini Oki siapin buat nemenin si Auni merancang tahun 2027 yang penuh tawa, buku bagus, jajan enak, dan sayang dari Oki.
+            </p>
+        </header>
+
+        <!-- ================================================================= -->
+        <!-- SECTION A: POJOK KARAKTER & MASKOT DI MEJA KERJA (INTERAKTIF)     -->
+        <!-- ================================================================= -->
+        <section class="scrap-card rounded-[2rem] p-6 sm:p-8 border-2 border-paper-dark relative space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-dashed border-ink/15 pb-4">
+                <div>
+                    <span class="text-xs font-cute font-bold uppercase tracking-wider text-sage-deep">Tim Konstruksi & Penyemangat 2027</span>
+                    <h2 class="font-cute text-2xl sm:text-3xl font-bold text-ink">
+                        Penghuni Meja Kerja si Auni 📐🧸🚜
+                    </h2>
+                </div>
+                <span class="text-xs font-bold bg-butter text-amber-900 px-3 py-1.5 rounded-full self-start sm:self-center">
+                    👆 Tap masing-masing karakter buat dengerin celotehan mereka!
+                </span>
+            </div>
+
+            <!-- Speech Bubble Aktif -->
+            <div id="char-speech-box" class="bg-white border-2 border-blush-deep/40 rounded-2xl p-4 flex items-center gap-3 shadow-sm min-h-[68px]">
+                <span id="char-speech-avatar" class="text-3xl">🐰</span>
+                <div>
+                    <p id="char-speech-name" class="font-cute font-bold text-xs uppercase tracking-wider text-blush-deep">si Auni Arsitek</p>
+                    <p id="char-speech-text" class="font-body text-sm sm:text-base font-semibold text-ink">
+                        "Tahun 2027 siap gambar denah masa depan bareng Oki, Noah, Cipipi, dan Nuwwa!"
+                    </p>
+                </div>
+            </div>
+
+            <!-- Grid 4 Karakter SVG Kustom Fresh -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-1">
+                
+                <!-- 1. Chibi Arsitek si Auni -->
+                <button onclick="talkCharacter('auni')" class="group bg-white hover:bg-blush/25 border-2 border-blush rounded-3xl p-4 text-center transition-all hover:-translate-y-1.5 shadow-sm flex flex-col items-center">
+                    <div class="w-28 h-28 animate-float">
+                        <svg viewBox="0 0 140 140" class="w-full h-full">
+                            <!-- Telinga Kelinci -->
+                            <ellipse cx="48" cy="28" rx="9" ry="22" transform="rotate(-12 48 28)" fill="#FFF" stroke="#4A3B42" stroke-width="3"/>
+                            <ellipse cx="48" cy="29" rx="4.5" ry="14" transform="rotate(-12 48 29)" fill="#FFB3C6"/>
+                            <ellipse cx="92" cy="28" rx="9" ry="22" transform="rotate(12 92 28)" fill="#FFF" stroke="#4A3B42" stroke-width="3"/>
+                            <ellipse cx="92" cy="29" rx="4.5" ry="14" transform="rotate(12 92 29)" fill="#FFB3C6"/>
+                            <!-- Rambut Pendek -->
+                            <path d="M33 70 C31 42, 109 42, 107 70 C110 86, 102 95, 96 92 L94 74 L46 74 L44 92 C38 95, 30 86, 33 70 Z" fill="#3B2F35" stroke="#4A3B42" stroke-width="2.5"/>
+                            <!-- Wajah Chubby -->
+                            <ellipse cx="70" cy="74" rx="30" ry="25" fill="#FFF8F0" stroke="#4A3B42" stroke-width="3"/>
+                            <!-- Poni -->
+                            <path d="M42 64 Q56 50 70 62 Q84 50 98 64 C93 47, 47 47, 42 64 Z" fill="#3B2F35"/>
+                            <!-- Mata & Pipi Chubby -->
+                            <circle cx="58" cy="73" r="4" fill="#4A3B42"/>
+                            <circle cx="56.8" cy="71.8" r="1.4" fill="#FFF"/>
+                            <circle cx="82" cy="73" r="4" fill="#4A3B42"/>
+                            <circle cx="80.8" cy="71.8" r="1.4" fill="#FFF"/>
+                            <ellipse cx="48" cy="79" rx="6" ry="3.5" fill="#FF8FAB" opacity="0.65"/>
+                            <ellipse cx="92" cy="79" rx="6" ry="3.5" fill="#FF8FAB" opacity="0.65"/>
+                            <!-- Gigi Kelinci Ikonik -->
+                            <path d="M63 83 Q66.5 87 70 83 Q73.5 87 77 83" fill="none" stroke="#4A3B42" stroke-width="2.2" stroke-linecap="round"/>
+                            <rect x="66" y="84.5" width="3.8" height="5" rx="1.2" fill="#FFF" stroke="#4A3B42" stroke-width="1.6"/>
+                            <rect x="70.2" y="84.5" width="3.8" height="5" rx="1.2" fill="#FFF" stroke="#4A3B42" stroke-width="1.6"/>
+                            <!-- Baju & Penggaris Segitiga Arsitek + Buku -->
+                            <path d="M45 102 Q70 96 95 102 L100 128 H40 Z" fill="#FFD6E0" stroke="#4A3B42" stroke-width="2.5"/>
+                            <!-- Buku Biru di Tangan Kiri -->
+                            <rect x="26" y="96" width="24" height="30" rx="4" transform="rotate(-10 26 96)" fill="#7FB3D5" stroke="#4A3B42" stroke-width="2.5"/>
+                            <line x1="31" y1="102" x2="43" y2="100" stroke="#FFF" stroke-width="2"/>
+                            <!-- Penggaris Segitiga di Tangan Kanan -->
+                            <polygon points="94,94 120,122 94,122" fill="#FFF3B0" stroke="#4A3B42" stroke-width="2.5" stroke-linejoin="round"/>
+                            <polygon points="99,106 110,117 99,117" fill="#FAF6EE" stroke="#4A3B42" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <span class="font-cute font-bold text-base text-ink mt-1">si Auni</span>
+                    <span class="text-[11px] font-semibold text-pink-600">Calon Arsitek & Ratu Buku</span>
+                </button>
+
+                <!-- 2. Noah (Excavator Kuning Kabin Hitam GLW) -->
+                <button onclick="talkCharacter('noah')" class="group bg-white hover:bg-butter/40 border-2 border-amber-300 rounded-3xl p-4 text-center transition-all hover:-translate-y-1.5 shadow-sm flex flex-col items-center">
+                    <div class="w-28 h-28 animate-float" style="animation-delay: 0.4s;">
+                        <svg viewBox="0 0 140 140" class="w-full h-full">
+                            <!-- Lengan Boom Kuning + Tulisan GLW -->
+                            <path d="M74 78 L100 42 L120 66" fill="none" stroke="#FFD166" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M74 78 L100 42 L120 66" fill="none" stroke="#4A3B42" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Bucket -->
+                            <path d="M115 64 L130 68 L124 85 L110 79 Z" fill="#2B2D42" stroke="#4A3B42" stroke-width="2.5" stroke-linejoin="round"/>
+                            <!-- Bodi Belakang Kuning dengan Tulisan GLW -->
+                            <rect x="24" y="72" width="58" height="24" rx="6" fill="#FFD166" stroke="#4A3B42" stroke-width="3"/>
+                            <rect x="28" y="77" width="27" height="14" rx="3" fill="#1F2937"/>
+                            <text x="41.5" y="87" font-family="Fredoka, sans-serif" font-size="8.5" font-weight="bold" fill="#FFD166" text-anchor="middle">GLW</text>
+                            <!-- Kabin Hitam Ikonik -->
+                            <path d="M56 44 H76 L80 72 H56 Z" fill="#1F2937" stroke="#4A3B42" stroke-width="3" stroke-linejoin="round"/>
+                            <path d="M60 48 H73 L75 64 H60 Z" fill="#BAE6FD"/>
+                            <circle cx="65" cy="56" r="2" fill="#4A3B42"/>
+                            <circle cx="71" cy="56" r="2" fill="#4A3B42"/>
+                            <!-- Roda Rantai -->
+                            <rect x="20" y="96" width="66" height="16" rx="8" fill="#374151" stroke="#4A3B42" stroke-width="3"/>
+                            <circle cx="31" cy="104" r="4" fill="#9CA3AF"/>
+                            <circle cx="53" cy="104" r="4" fill="#9CA3AF"/>
+                            <circle cx="75" cy="104" r="4" fill="#9CA3AF"/>
+                        </svg>
+                    </div>
+                    <span class="font-cute font-bold text-base text-ink mt-1">Noah (GLW)</span>
+                    <span class="text-[11px] font-semibold text-amber-700">Kuning Kabin Hitam Andalan</span>
+                </button>
+
+                <!-- 3. Cipipi (Beruang Coklat Susu Berpita) -->
+                <button onclick="talkCharacter('cipipi')" class="group bg-white hover:bg-amber-100/50 border-2 border-amber-200 rounded-3xl p-4 text-center transition-all hover:-translate-y-1.5 shadow-sm flex flex-col items-center">
+                    <div class="w-28 h-28 animate-float" style="animation-delay: 0.8s;">
+                        <svg viewBox="0 0 140 140" class="w-full h-full">
+                            <!-- Telinga -->
+                            <circle cx="42" cy="40" r="14" fill="#C69C72" stroke="#4A3B42" stroke-width="3"/>
+                            <circle cx="42" cy="40" r="7" fill="#E6CCB2"/>
+                            <circle cx="98" cy="40" r="14" fill="#C69C72" stroke="#4A3B42" stroke-width="3"/>
+                            <circle cx="98" cy="40" r="7" fill="#E6CCB2"/>
+                            <!-- Badan Duduk Manis -->
+                            <ellipse cx="70" cy="106" rx="28" ry="20" fill="#C69C72" stroke="#4A3B42" stroke-width="3"/>
+                            <ellipse cx="70" cy="108" rx="16" ry="12" fill="#F3E5D8"/>
+                            <!-- Kepala Beruang Coklat Susu -->
+                            <ellipse cx="70" cy="68" rx="34" ry="30" fill="#C69C72" stroke="#4A3B42" stroke-width="3"/>
+                            <ellipse cx="70" cy="76" rx="14" ry="11" fill="#F3E5D8"/>
+                            <!-- Mata & Pipi -->
+                            <circle cx="56" cy="63" r="3.8" fill="#3B2F35"/>
+                            <circle cx="55" cy="61.8" r="1.3" fill="#FFF"/>
+                            <circle cx="84" cy="63" r="3.8" fill="#3B2F35"/>
+                            <circle cx="83" cy="61.8" r="1.3" fill="#FFF"/>
+                            <ellipse cx="48" cy="72" rx="5.5" ry="3" fill="#FF8FAB" opacity="0.65"/>
+                            <ellipse cx="92" cy="72" rx="5.5" ry="3" fill="#FF8FAB" opacity="0.65"/>
+                            <ellipse cx="70" cy="72" rx="4.5" ry="3" fill="#4A3B42"/>
+                            <path d="M64 79 Q70 84 76 79" fill="none" stroke="#4A3B42" stroke-width="2.2" stroke-linecap="round"/>
+                            <!-- Pita di Leher -->
+                            <polygon points="70,96 52,88 52,104" fill="#FF7597" stroke="#4A3B42" stroke-width="2.2" stroke-linejoin="round"/>
+                            <polygon points="70,96 88,88 88,104" fill="#FF7597" stroke="#4A3B42" stroke-width="2.2" stroke-linejoin="round"/>
+                            <circle cx="70" cy="96" r="4.5" fill="#FFF3B0" stroke="#4A3B42" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <span class="font-cute font-bold text-base text-ink mt-1">Cipipi 🧸</span>
+                    <span class="text-[11px] font-semibold text-amber-800">Beruang Coklat Susu Berpita</span>
+                </button>
+
+                <!-- 4. Nuwwa (Excavator Kuning Gelap Huina) -->
+                <button onclick="talkCharacter('nuwwa')" class="group bg-white hover:bg-orange-100/50 border-2 border-orange-300 rounded-3xl p-4 text-center transition-all hover:-translate-y-1.5 shadow-sm flex flex-col items-center">
+                    <div class="w-28 h-28 animate-float" style="animation-delay: 1.2s;">
+                        <svg viewBox="0 0 140 140" class="w-full h-full">
+                            <!-- Lengan Boom Kuning Gelap -->
+                            <path d="M66 78 L40 42 L20 66" fill="none" stroke="#D9822B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M66 78 L40 42 L20 66" fill="none" stroke="#4A3B42" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Bucket -->
+                            <path d="M25 64 L10 68 L16 85 L30 79 Z" fill="#1F2937" stroke="#4A3B42" stroke-width="2.5" stroke-linejoin="round"/>
+                            <!-- Bodi Kuning Gelap Huina -->
+                            <rect x="58" y="72" width="58" height="24" rx="6" fill="#D9822B" stroke="#4A3B42" stroke-width="3"/>
+                            <rect x="82" y="77" width="30" height="14" rx="3" fill="#4A3B42"/>
+                            <text x="97" y="87" font-family="Fredoka, sans-serif" font-size="7.5" font-weight="bold" fill="#FFF3B0" text-anchor="middle">HUINA</text>
+                            <!-- Kabin -->
+                            <path d="M64 44 H84 V72 H60 Z" fill="#D9822B" stroke="#4A3B42" stroke-width="3" stroke-linejoin="round"/>
+                            <path d="M67 48 H80 V64 H64 Z" fill="#E0F2FE"/>
+                            <circle cx="70" cy="56" r="2" fill="#4A3B42"/>
+                            <circle cx="76" cy="56" r="2" fill="#4A3B42"/>
+                            <!-- Roda Rantai -->
+                            <rect x="54" y="96" width="66" height="16" rx="8" fill="#1F2937" stroke="#4A3B42" stroke-width="3"/>
+                            <circle cx="65" cy="104" r="4" fill="#F59E0B"/>
+                            <circle cx="87" cy="104" r="4" fill="#F59E0B"/>
+                            <circle cx="109" cy="104" r="4" fill="#F59E0B"/>
+                        </svg>
+                    </div>
+                    <span class="font-cute font-bold text-base text-ink mt-1">Nuwwa (Huina)</span>
+                    <span class="text-[11px] font-semibold text-orange-700">Excavator Kuning Gelap Gagah</span>
+                </button>
+
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SECTION B: MINI GAME "BANGUN BLUEPRINT 2027 SI AUNI"              -->
+        <!-- ================================================================= -->
+        <section class="bg-blueprint rounded-[2rem] p-6 sm:p-8 border-4 border-blueprint-line/70 shadow-lg relative overflow-hidden space-y-6">
+            <!-- Grid Blueprint Subtil -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-dashed border-sky-900/20 pb-4">
+                <div>
+                    <span class="text-xs font-cute font-bold uppercase tracking-wider text-sky-800 bg-white/80 px-3 py-1 rounded-full">Proyek Arsitektur Khusus</span>
+                    <h2 class="font-cute text-2xl sm:text-3xl font-bold text-sky-950 mt-1">
+                        Bangun Blueprint Impian 2027 si Auni! 🏗️📐
+                    </h2>
+                </div>
+                <div class="bg-white/90 px-4 py-2 rounded-2xl border-2 border-sky-200 text-center">
+                    <span class="text-xs font-bold text-sky-700 block">Progres Bangunan</span>
+                    <span id="blueprint-progress-text" class="font-cute text-xl font-bold text-sky-950">0 / 4 Fondasi</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <!-- Visual Bangunan 2027 yang Terbangun Bertahap (SVG Interaktif) -->
+                <div class="lg:col-span-5 bg-white/90 rounded-3xl p-5 border-2 border-sky-200 flex flex-col items-center justify-center min-h-[260px] relative">
+                    <svg viewBox="0 0 220 200" class="w-full max-w-[240px] h-auto">
+                        <!-- Tanah / Lahan Proyek -->
+                        <line x1="15" y1="175" x2="205" y2="175" stroke="#4A3B42" stroke-width="4" stroke-linecap="round"/>
+                        
+                        <!-- Garis Sketsa Putus-Putus (Blueprint Outline) -->
+                        <rect x="45" y="135" width="130" height="40" fill="none" stroke="#93C5FD" stroke-width="2" stroke-dasharray="5,5"/>
+                        <rect x="55" y="95" width="110" height="40" fill="none" stroke="#93C5FD" stroke-width="2" stroke-dasharray="5,5"/>
+                        <polygon points="45,95 110,50 175,95" fill="none" stroke="#93C5FD" stroke-width="2" stroke-dasharray="5,5"/>
+
+                        <!-- FONDASI 1: Lantai Dasar (Arsitek Hebat) -->
+                        <g id="bldg-part-1" class="opacity-0 transition-all duration-500">
+                            <rect x="45" y="135" width="130" height="40" rx="4" fill="#FFD6E0" stroke="#4A3B42" stroke-width="3"/>
+                            <!-- Pintu -->
+                            <rect x="98" y="147" width="24" height="28" rx="3" fill="#FFF3B0" stroke="#4A3B42" stroke-width="2.5"/>
+                            <circle cx="117" cy="162" r="2" fill="#4A3B42"/>
+                            <!-- Jendela Kiri Kanan -->
+                            <rect x="60" y="147" width="22" height="18" rx="3" fill="#E0F2FE" stroke="#4A3B42" stroke-width="2"/>
+                            <rect x="138" y="147" width="22" height="18" rx="3" fill="#E0F2FE" stroke="#4A3B42" stroke-width="2"/>
+                        </g>
+
+                        <!-- FONDASI 2: Lantai 2 & Perpustakaan Mini -->
+                        <g id="bldg-part-2" class="opacity-0 transition-all duration-500">
+                            <rect x="55" y="95" width="110" height="40" rx="4" fill="#D8F3DC" stroke="#4A3B42" stroke-width="3"/>
+                            <rect x="70" y="105" width="32" height="20" rx="3" fill="#FFF" stroke="#4A3B42" stroke-width="2"/>
+                            <rect x="118" y="105" width="32" height="20" rx="3" fill="#FFF" stroke="#4A3B42" stroke-width="2"/>
+                            <text x="110" y="119" font-family="Fredoka, sans-serif" font-size="9" font-weight="bold" fill="#4A3B42" text-anchor="middle">2027</text>
+                        </g>
+
+                        <!-- FONDASI 3: Atap Hangat & Cerobong Jajan -->
+                        <g id="bldg-part-3" class="opacity-0 transition-all duration-500">
+                            <rect x="140" y="56" width="14" height="26" fill="#F4A261" stroke="#4A3B42" stroke-width="2.5"/>
+                            <polygon points="42,95 110,48 178,95" fill="#FFF3B0" stroke="#4A3B42" stroke-width="3" stroke-linejoin="round"/>
+                            <circle cx="110" cy="76" r="10" fill="#FFD6E0" stroke="#4A3B42" stroke-width="2"/>
+                        </g>
+
+                        <!-- FONDASI 4: Telinga Kelinci Raksasa & Bendera Cinta Oki -->
+                        <g id="bldg-part-4" class="opacity-0 transition-all duration-500">
+                            <!-- Telinga Kelinci di Atap -->
+                            <ellipse cx="96" cy="30" rx="7" ry="18" transform="rotate(-10 96 30)" fill="#FFF" stroke="#4A3B42" stroke-width="2.5"/>
+                            <ellipse cx="96" cy="31" rx="3.5" ry="11" transform="rotate(-10 96 31)" fill="#FF8FAB"/>
+                            <ellipse cx="124" cy="30" rx="7" ry="18" transform="rotate(10 124 30)" fill="#FFF" stroke="#4A3B42" stroke-width="2.5"/>
+                            <ellipse cx="124" cy="31" rx="3.5" ry="11" transform="rotate(10 124 31)" fill="#FF8FAB"/>
+                            <!-- Bintang Berkilau -->
+                            <text x="26" y="45" font-size="18">✨</text>
+                            <text x="176" y="45" font-size="18">💖</text>
+                        </g>
+                    </svg>
+                    <p id="blueprint-status-caption" class="text-xs font-bold text-sky-800 text-center mt-2">
+                        Tap 4 tombol fondasi di samping untuk membangun istana 2027 si Auni!
+                    </p>
+                </div>
+
+                <!-- 4 Tombol Fondasi Interaktif -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    
+                    <button id="btn-found-1" onclick="buildFoundation(1)" class="text-left bg-white hover:bg-pink-50 border-2 border-sky-300 rounded-2xl p-4 transition-all shadow-sm space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-cute font-bold text-pink-600 bg-blush/50 px-2.5 py-0.5 rounded-full">Fondasi #1</span>
+                            <span id="check-found-1" class="text-lg">⬜</span>
+                        </div>
+                        <h3 class="font-cute font-bold text-base text-ink">Calon Arsitek Hebat 📐</h3>
+                        <p class="text-xs text-ink/75 font-medium">Lancar kuliah, ide desain ngalir terus, & sukses mewujudkan rumah impian!</p>
+                    </button>
+
+                    <button id="btn-found-2" onclick="buildFoundation(2)" class="text-left bg-white hover:bg-emerald-50 border-2 border-sky-300 rounded-2xl p-4 transition-all shadow-sm space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-cute font-bold text-emerald-700 bg-sage px-2.5 py-0.5 rounded-full">Fondasi #2</span>
+                            <span id="check-found-2" class="text-lg">⬜</span>
+                        </div>
+                        <h3 class="font-cute font-bold text-base text-ink">Ratu Perpustakaan 📚</h3>
+                        <p class="text-xs text-ink/75 font-medium">Makin rajin baca buku di perpus (nggak cuma numpang bobo siang ya!).</p>
+                    </button>
+
+                    <button id="btn-found-3" onclick="buildFoundation(3)" class="text-left bg-white hover:bg-amber-50 border-2 border-sky-300 rounded-2xl p-4 transition-all shadow-sm space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-cute font-bold text-amber-800 bg-butter px-2.5 py-0.5 rounded-full">Fondasi #3</span>
+                            <span id="check-found-3" class="text-lg">⬜</span>
+                        </div>
+                        <h3 class="font-cute font-bold text-base text-ink">Anti Kelaparan Tengah Malam 🍜</h3>
+                        <p class="text-xs text-ink/75 font-medium">Makan teratur tepat waktu! Kalau laper malem-malem langsung lapor Oki.</p>
+                    </button>
+
+                    <button id="btn-found-4" onclick="buildFoundation(4)" class="text-left bg-white hover:bg-pink-50 border-2 border-sky-300 rounded-2xl p-4 transition-all shadow-sm space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-cute font-bold text-pink-600 bg-blush/50 px-2.5 py-0.5 rounded-full">Fondasi #4</span>
+                            <span id="check-found-4" class="text-lg">⬜</span>
+                        </div>
+                        <h3 class="font-cute font-bold text-base text-ink">Bocil Kematian Kesayangan 🐰</h3>
+                        <p class="text-xs text-ink/75 font-medium">Tetap ceria, gemesin dengan gigi kelinci, & jadi kesayangan Oki selamanya!</p>
+                    </button>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SECTION C: JAR OF 2027 WISHES & COUPONS (TOPLES BINTANG KEJUTAN)  -->
+        <!-- ================================================================= -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            
+            <!-- Kolom Kiri: Toples Bintang Kejutan -->
+            <section class="lg:col-span-6 scrap-card rounded-[2rem] p-6 sm:p-8 border-2 border-amber-300 relative flex flex-col justify-between space-y-5">
+                <div class="washi-tape washi-butter -top-3 left-1/2 -translate-x-1/2 rotate-1"></div>
+
+                <div class="text-center space-y-1">
+                    <span class="text-xs font-cute font-bold uppercase tracking-wider text-amber-800 bg-butter px-3 py-1 rounded-full">Jar of 2027 Surprises</span>
+                    <h2 class="font-cute text-2xl sm:text-3xl font-bold text-ink pt-1">
+                        Toples Bintang Kupon Oki ⭐🫙
+                    </h2>
+                    <p class="text-xs sm:text-sm text-ink/75 font-medium">
+                        Tap toples kacanya buat ngambil satu kertas bintang keberuntungan & kupon gratis dari Oki!
+                    </p>
+                </div>
+
+                <!-- Visual Toples Kaca Interaktif -->
+                <div class="flex flex-col items-center justify-center py-2">
+                    <button id="star-jar-btn" onclick="pickStarWish()" class="group relative w-44 h-48 flex items-center justify-center focus:outline-none" title="Tap Toples Bintang!">
+                        <svg viewBox="0 0 160 180" class="w-full h-full drop-shadow-md group-hover:scale-105 transition-transform">
+                            <!-- Tutup Toples Kayu/Pink -->
+                            <rect x="42" y="14" width="76" height="16" rx="6" fill="#FF8FAB" stroke="#4A3B42" stroke-width="3"/>
+                            <rect x="48" y="30" width="64" height="8" rx="3" fill="#FFD6E0" stroke="#4A3B42" stroke-width="2.5"/>
+                            <!-- Badan Toples Kaca -->
+                            <path d="M44 38 Q30 42 30 62 V146 Q30 166 50 166 H110 Q130 166 130 146 V62 Q130 42 116 38 Z" fill="rgba(255, 255, 255, 0.78)" stroke="#4A3B42" stroke-width="3.5"/>
+                            <!-- Kilau Kaca -->
+                            <path d="M42 56 V140" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+                            <!-- Label Kertas di Tengah Toples -->
+                            <rect x="48" y="72" width="64" height="32" rx="6" fill="#FFF3B0" stroke="#4A3B42" stroke-width="2"/>
+                            <text x="80" y="87" font-family="Fredoka, sans-serif" font-size="9" font-weight="bold" fill="#4A3B42" text-anchor="middle">KUPON 2027</text>
+                            <text x="80" y="98" font-family="Caveat, cursive" font-size="11" font-weight="bold" fill="#FF7597" text-anchor="middle">Tap Aku! ✨</text>
+                            <!-- Bintang Kertas Warna-Warni di Dalam Toples -->
+                            <text x="45" y="148" font-size="22">⭐</text>
+                            <text x="72" y="154" font-size="24">🌟</text>
+                            <text x="98" y="146" font-size="20">💖</text>
+                            <text x="54" y="128" font-size="20">✨</text>
+                            <text x="90" y="130" font-size="21">⭐</text>
+                            <text x="44" y="64" font-size="16">🌟</text>
+                            <text x="102" y="64" font-size="16">✨</text>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Kertas Bintang yang Terambil -->
+                <div id="star-note-card" class="bg-white border-2 border-dashed border-amber-400 rounded-2xl p-4 text-center space-y-2.5 shadow-inner">
+                    <span id="star-note-tag" class="inline-block text-[10px] font-cute font-bold uppercase tracking-wider bg-sage text-emerald-900 px-2.5 py-0.5 rounded-full">
+                        Siap Diambil
+                    </span>
+                    <h3 id="star-note-title" class="font-cute font-bold text-lg text-ink">
+                        Tap toples di atas ya, si Auni! 👆
+                    </h3>
+                    <p id="star-note-desc" class="text-xs sm:text-sm text-ink/80 font-medium">
+                        Ada kupon jajan tengah malam, nemenin ke perpus, dan doa manis dari Oki di dalamnya.
+                    </p>
+                    <button id="copy-wa-btn" onclick="copyWishForWA()" class="hidden w-full bg-sage-deep hover:bg-emerald-600 text-white font-cute font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition-colors flex items-center justify-center gap-1.5">
+                        <span>📲</span>
+                        <span id="copy-wa-label">Salin & Tagih ke Oki via WA</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Kolom Kanan: Sticky Notes & Polaroid Pesan Hangat Oki -->
+            <section class="lg:col-span-6 scrap-card rounded-[2rem] p-6 sm:p-8 border-2 border-blush relative flex flex-col justify-between space-y-5">
+                <div class="washi-tape -top-3 left-10 -rotate-2"></div>
+
+                <div class="space-y-1">
+                    <span class="text-xs font-cute font-bold uppercase tracking-wider text-pink-700 bg-blush/70 px-3 py-1 rounded-full">Catatan Tempel Oki</span>
+                    <h2 class="font-cute text-2xl sm:text-3xl font-bold text-ink pt-1">
+                        Sticky Notes & Pesan Manis 📌💌
+                    </h2>
+                    <p class="text-xs sm:text-sm text-ink/75 font-medium">
+                        Tap setiap catatan tempel di bawah buat baca pesan rahasia dari Oki!
+                    </p>
+                </div>
+
+                <!-- Grid 4 Sticky Notes Interaktif -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 my-auto">
+                    
+                    <!-- Note 1 -->
+                    <div onclick="toggleStickyNote(this)" class="sticky-note cursor-pointer bg-butter p-4 rounded-2xl border border-amber-300 shadow-sm -rotate-1 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="font-hand text-xl font-bold text-amber-900">📌 Pesan #1: Jaga Diri!</span>
+                            <span class="text-xs">🛡️</span>
+                        </div>
+                        <p class="note-preview font-body text-xs font-semibold text-amber-950/80">
+                            Tap buat baca pengingat penting dari Oki di 2027...
+                        </p>
+                        <p class="note-full hidden font-body text-xs font-semibold text-amber-950 leading-relaxed">
+                            "Di 2027 si Auni harus makin hati-hati ya! Jangan gampang percaya orang asing atau kurir mencurigakan kalau Oki lagi nggak di samping kamu. Selalu kabarin Oki!"
+                        </p>
+                    </div>
+
+                    <!-- Note 2 -->
+                    <div onclick="toggleStickyNote(this)" class="sticky-note cursor-pointer bg-blush/80 p-4 rounded-2xl border border-pink-300 shadow-sm rotate-1 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="font-hand text-xl font-bold text-pink-950">📌 Pesan #2: Senyum Kelinci</span>
+                            <span class="text-xs">🐰</span>
+                        </div>
+                        <p class="note-preview font-body text-xs font-semibold text-pink-950/80">
+                            Tap buat baca alasan Oki kangen terus...
+                        </p>
+                        <p class="note-full hidden font-body text-xs font-semibold text-pink-950 leading-relaxed">
+                            "Senyum gigi kelinci & gaya rambut pendek kamu itu favorit Oki nomor satu! Semoga di 2027 senyum itu makin sering muncul setiap hari."
+                        </p>
+                    </div>
+
+                    <!-- Note 3 -->
+                    <div onclick="toggleStickyNote(this)" class="sticky-note cursor-pointer bg-sage/90 p-4 rounded-2xl border border-emerald-300 shadow-sm rotate-1 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="font-hand text-xl font-bold text-emerald-950">📌 Pesan #3: Tim Hore</span>
+                            <span class="text-xs">🚜</span>
+                        </div>
+                        <p class="note-preview font-body text-xs font-semibold text-emerald-950/80">
+                            Tap buat dengerin janji Noah, Cipipi & Nuwwa...
+                        </p>
+                        <p class="note-full hidden font-body text-xs font-semibold text-emerald-950 leading-relaxed">
+                            "Kalau tugas arsitek lagi numpuk, inget ada Oki, Noah (GLW), Cipipi, sama Nuwwa yang siap nemenin dan dengerin cerita si Auni kapan pun!"
+                        </p>
+                    </div>
+
+                    <!-- Note 4 -->
+                    <div onclick="toggleStickyNote(this)" class="sticky-note cursor-pointer bg-sky-100 p-4 rounded-2xl border border-sky-300 shadow-sm -rotate-1 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="font-hand text-xl font-bold text-sky-950">📌 Pesan #4: Sayang Oki</span>
+                            <span class="text-xs">💖</span>
+                        </div>
+                        <p class="note-preview font-body text-xs font-semibold text-sky-950/80">
+                            Tap buat baca kesimpulan tahun 2027...
+                        </p>
+                        <p class="note-full hidden font-body text-xs font-semibold text-sky-950 leading-relaxed">
+                            "Makasih udah jadi bagian terbaik di hidup Oki. Selamat tahun baru 2027, bocil kematian kesayanganku! Love you tons!"
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- SECTION D: LILIN HARAPAN 2027 (MAKE A WISH & BLOW CANDLE)         -->
+        <!-- ================================================================= -->
+        <section class="scrap-card rounded-[2rem] p-6 sm:p-10 border-4 border-blush-deep/30 text-center space-y-5 relative overflow-hidden">
+            <div class="washi-tape washi-sage -top-3 left-1/2 -translate-x-1/2 -rotate-1"></div>
+
+            <div class="space-y-1">
+                <span class="text-xs font-cute font-bold uppercase tracking-wider text-blush-deep bg-blush/50 px-4 py-1 rounded-full">Momen Harapan 2027</span>
+                <h2 class="font-cute text-2xl sm:text-4xl font-bold text-ink pt-1">
+                    Make a Wish & Tiup Lilin 2027! 🎂🕯️
+                </h2>
+                <p id="cake-instruction" class="text-sm sm:text-base text-ink/80 font-medium max-w-md mx-auto">
+                    Pejamkan mata sebentar, buat 1 harapan terbaik si Auni untuk tahun 2027, lalu <b>tap api lilinnya</b> untuk meniup!
+                </p>
+            </div>
+
+            <!-- Kue Mini Lucu dengan Lilin Interaktif -->
+            <div class="flex justify-center py-2">
+                <button onclick="blowCandle()" class="group relative focus:outline-none" title="Tap Lilin untuk Meniup!">
+                    <svg viewBox="0 0 200 190" class="w-48 h-48 sm:w-56 sm:h-56 drop-shadow-md group-hover:scale-105 transition-transform">
+                        <!-- Cahaya Api Lilin (Glow) -->
+                        <circle id="candle-glow" cx="100" cy="36" r="24" fill="#FFF3B0" opacity="0.7" class="animate-pulse"/>
+                        
+                        <!-- Api Lilin -->
+                        <g id="candle-flame" class="animate-flame">
+                            <path d="M100 16 C109 30, 108 44, 100 46 C92 44, 91 30, 100 16 Z" fill="#FF9F1C"/>
+                            <path d="M100 24 C104 32, 104 41, 100 43 C96 41, 96 32, 100 24 Z" fill="#FFF3B0"/>
+                        </g>
+
+                        <!-- Asap Kecil (Muncul setelah ditiup) -->
+                        <g id="candle-smoke" class="hidden">
+                            <path d="M100 44 Q93 34 102 24 Q108 16 98 8" fill="none" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Batang Lilin Angka / Strip Pastel -->
+                        <rect x="93" y="48" width="14" height="34" rx="4" fill="#FFD6E0" stroke="#4A3B42" stroke-width="2.5"/>
+                        <line x1="93" y1="58" x2="107" y2="54" stroke="#FF7597" stroke-width="3"/>
+                        <line x1="93" y1="68" x2="107" y2="64" stroke="#FF7597" stroke-width="3"/>
+                        <line x1="93" y1="78" x2="107" y2="74" stroke="#FF7597" stroke-width="3"/>
+
+                        <!-- Telinga Kelinci Mini di Atas Kue -->
+                        <ellipse cx="78" cy="72" rx="6" ry="15" transform="rotate(-12 78 72)" fill="#FFF" stroke="#4A3B42" stroke-width="2.5"/>
+                        <ellipse cx="122" cy="72" rx="6" ry="15" transform="rotate(12 122 72)" fill="#FFF" stroke="#4A3B42" stroke-width="2.5"/>
+
+                        <!-- Layer Atas Kue (Krim Stroberi) -->
+                        <rect x="44" y="82" width="112" height="36" rx="14" fill="#FFD6E0" stroke="#4A3B42" stroke-width="3"/>
+                        <!-- Lelehan Krim Putih -->
+                        <path d="M44 96 Q54 106 64 96 Q74 106 84 96 Q94 106 104 96 Q114 106 124 96 Q134 106 144 96 Q150 102 156 96 V88 Q156 82 142 82 H58 Q44 82 44 88 Z" fill="#FFFDF9"/>
+
+                        <!-- Layer Bawah Kue (Matcha / Butter Cream) -->
+                        <rect x="32" y="116" width="136" height="44" rx="16" fill="#FFF3B0" stroke="#4A3B42" stroke-width="3"/>
+                        <text x="100" y="144" font-family="Fredoka, sans-serif" font-size="16" font-weight="bold" fill="#4A3B42" text-anchor="middle">2027 ✨ AUNI</text>
+
+                        <!-- Piring Kue -->
+                        <ellipse cx="100" cy="164" rx="84" ry="10" fill="#E2E8F0" stroke="#4A3B42" stroke-width="3"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Pesan Penutup Romantis-Lucu (Muncul setelah lilin ditiup) -->
+            <div id="final-wish-reveal" class="hidden max-w-xl mx-auto bg-white border-2 border-blush-deep rounded-3xl p-6 shadow-md space-y-3 animate-pop">
+                <span class="text-3xl">🎉🐰💖✨</span>
+                <h3 class="font-cute text-2xl font-bold text-blush-deep">
+                    Yeay! Semoga Semua Harapan si Auni Terkabul di 2027!
+                </h3>
+                <p class="font-hand text-2xl text-ink leading-relaxed">
+                    "Apapun yang si Auni semogakan di tahun 2027 ini, Oki bakal selalu ada di barisan paling depan buat ngedukung, nemenin, dan nyayangin si Auni. Selamat Tahun Baru 2027, sayangku! — Oki"
+                </p>
+                <button onclick="relightCandle()" class="text-xs font-cute font-bold text-pink-600 underline hover:text-pink-800 pt-1">
+                    Nyalakan lilinnya lagi 🕯️
+                </button>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="text-center pb-10 px-4 text-xs font-cute font-semibold text-ink/60">
+        Auni's 2027 Cozy Architect Desk & Scrapbook • Dibuat penuh cinta oleh Oki 🐰🚜🧸🏗️
+    </footer>
+
+    <script>
+        // =====================================================================
+        // 1. WEB AUDIO API SOFT CHIMES (TANPA DEPENDENSI EKSTERNAL)
+        // =====================================================================
+        let audioCtx = null;
+        let isMuted = false;
+
+        function initWebAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) {
+                    audioCtx = new AudioContext();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playNoteSequence(freqs = [523.25, 659.25, 783.99]) {
+            if (isMuted) return;
+            initWebAudio();
+            if (!audioCtx) return;
+
+            const now = audioCtx.currentTime;
+            freqs.forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+
+                gain.gain.setValueAtTime(0.001, now + idx * 0.09);
+                gain.gain.exponentialRampToValueAtTime(0.12, now + idx * 0.09 + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.09 + 0.35);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + idx * 0.09);
+                osc.stop(now + idx * 0.09 + 0.38);
+            });
+        }
+
+        function toggleAudio() {
+            isMuted = !isMuted;
+            const icon = document.getElementById('audio-icon');
+            const text = document.getElementById('audio-text');
+            if (isMuted) {
+                icon.textContent = '🔇';
+                text.textContent = 'Suara: Mati';
+            } else {
+                icon.textContent = '🔊';
+                text.textContent = 'Suara: Nyala';
+                playNoteSequence([523.25, 659.25, 783.99, 1046.5]);
+            }
+        }
+
+        // =====================================================================
+        // 2. BUKA SCRAPBOOK (OPENING CURTAIN)
+        // =====================================================================
+        function openScrapbook() {
+            initWebAudio();
+            playNoteSequence([523.25, 659.25, 783.99, 1046.5]);
+
+            const cover = document.getElementById('opening-cover');
+            const desk = document.getElementById('main-desk');
+
+            cover.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
+            desk.classList.remove('opacity-0');
+
+            setTimeout(() => {
+                cover.style.display = 'none';
+                triggerFireworksBurst();
+            }, 650);
+        }
+
+        // =====================================================================
+        // 3. DIALOG KARAKTER DI MEJA KERJA
+        // =====================================================================
+        const charDialogs = {
+            auni: {
+                avatar: "🐰",
+                name: "si Auni (Calon Arsitek)",
+                lines: [
+                    "Hehe, gigi kelinci & rambut pendekku udah siap menyambut proyek-proyek keren di 2027!",
+                    "Oki, tahun 2027 temenin aku baca buku di perpustakaan terus ya (jangan marah kalau aku ketiduran dikit)!",
+                    "Resolusi 2027: Nggak boleh kelaparan tengah malam lagi, harus lapor Oki tepat waktu!"
+                ]
+            },
+            noah: {
+                avatar: "🚜",
+                name: "Noah (GLW - Kuning Kabin Hitam)",
+                lines: [
+                    "Bremm! Noah (GLW) siap menggali pondasi kesuksesan arsitek buat si Auni di tahun 2027!",
+                    "Kabin hitamku udah kinclong buat ngerayain tahun baru bareng Oki dan si Auni!",
+                    "Kalau si Auni lagi sedih, sini Noah angkut semua beban pikirannya!"
+                ]
+            },
+            cipipi: {
+                avatar: "🧸",
+                name: "Cipipi (Beruang Coklat Susu Berpita)",
+                lines: [
+                    "Peluk hangat dulu buat si Auni di tahun 2027! Pitaku udah rapi nih buat pesta tahun baru~",
+                    "Jangan begadang terus ngerjain gambar ya si Auni, Cipipi siap nemenin istirahat!",
+                    "Selamat Tahun Baru 2027! Kata Oki, si Auni itu bocil kematian paling gemoy sedunia!"
+                ]
+            },
+            nuwwa: {
+                avatar: "🏗️",
+                name: "Nuwwa (Huina - Kuning Gelap)",
+                lines: [
+                    "Nuwwa (Huina) melapor! Siap mengawal si Auni sepanjang tahun 2027 biar selalu aman dan bahagia!",
+                    "Aku sama Noah udah kompak jagain meja kerja arsiteknya si Auni nih!",
+                    "Happy New Year 2027 bos besar si Auni! Jangan lupa jajan yang enak hari ini!"
+                ]
+            }
+        };
+
+        function talkCharacter(key) {
+            const data = charDialogs[key];
+            const randomLine = data.lines[Math.floor(Math.random() * data.lines.length)];
+
+            document.getElementById('char-speech-avatar').textContent = data.avatar;
+            document.getElementById('char-speech-name').textContent = data.name;
+            document.getElementById('char-speech-text').textContent = `"${randomLine}"`;
+
+            playNoteSequence([587.33, 880]);
+            spawnConfetti(window.innerWidth / 2, window.innerHeight * 0.45, 18);
+        }
+
+        // =====================================================================
+        // 4. MINI GAME: BANGUN BLUEPRINT 2027 SI AUNI
+        // =====================================================================
+        const builtFoundations = new Set();
+
+        function buildFoundation(num) {
+            const part = document.getElementById(`bldg-part-${num}`);
+            const btn = document.getElementById(`btn-found-${num}`);
+            const check = document.getElementById(`check-found-${num}`);
+
+            if (!builtFoundations.has(num)) {
+                builtFoundations.add(num);
+                part.classList.remove('opacity-0');
+                part.classList.add('opacity-100');
+
+                btn.classList.remove('border-sky-300', 'bg-white');
+                btn.classList.add('border-emerald-400', 'bg-emerald-50/80');
+                check.textContent = '✅';
+
+                const count = builtFoundations.size;
+                document.getElementById('blueprint-progress-text').textContent = `${count} / 4 Fondasi`;
+
+                playNoteSequence([523.25 + count * 65, 783.99 + count * 65]);
+                spawnConfetti(window.innerWidth * 0.35, window.innerHeight * 0.55, 22);
+
+                if (count === 4) {
+                    document.getElementById('blueprint-status-caption').innerHTML =
+                        "🎉 <b>ISTANA 2027 SI AUNI SELESAI DIBANGUN!</b> Semoga semua impian arsitek & kebahagiaan ini terwujud di 2027!";
+                    playNoteSequence([523.25, 659.25, 783.99, 1046.5, 1318.5]);
+                    triggerFireworksBurst();
+                } else {
+                    document.getElementById('blueprint-status-caption').textContent =
+                        `Mantap! ${4 - count} fondasi lagi menuju istana 2027 yang utuh!`;
+                }
+            } else {
+                // Jika sudah dibangun, beri efek sparkle kecil
+                playNoteSequence([783.99, 1046.5]);
+            }
+        }
+
+        // =====================================================================
+        // 5. JAR OF 2027 WISHES & COUPONS (TOPLES BINTANG)
+        // =====================================================================
+        const starWishes = [
+            {
+                tag: "KUPON JAJAN 2027 🍜",
+                title: "Kupon Jajan Tengah Malam Gratis!",
+                desc: "Berlaku saat si Auni tiba-tiba kelaparan tengah malam. Oki wajib beliin/anterin makanan tanpa banyak tanya!"
+            },
+            {
+                tag: "KUPON PERPUS DATE 📚",
+                title: "Kupon Ngedate ke Perpustakaan / Toko Buku",
+                desc: "Oki siap nemenin si Auni baca buku seharian plus traktir minuman favorit biar makin semangat!"
+            },
+            {
+                tag: "KUPON PLAYDATE SQUAD 🚜",
+                title: "Kupon Main Bareng Noah, Cipipi & Nuwwa",
+                desc: "Sesi quality time santai, ketawa-ketawa, dan foto gemoy bareng pasukan kesayangan si Auni!"
+            },
+            {
+                tag: "DOA SPESIAL OKI 📐",
+                title: "Doa Arsitek Hebat 2027",
+                desc: "Semoga semua tugas & karya desain si Auni di 2027 lancar jaya, diapresiasi banyak orang, dan minim begadang!"
+            },
+            {
+                tag: "KUPON MANJA VIP 🐰",
+                title: "Kupon Bebas Ngambek & Peluk Hangat",
+                desc: "Bisa dipakai kapan aja pas si Auni lagi capek atau badmood. Oki siap jadi pendengar terbaik!"
+            },
+            {
+                tag: "KUPON DESSERT MANIS 🍦",
+                title: "Kupon Es Krim / Matcha Penyemangat",
+                desc: "Tukar kupon ini ke Oki buat dapetin yang manis-manis semanis senyum gigi kelinci si Auni!"
+            }
+        ];
+
+        let selectedWish = null;
+
+        function pickStarWish() {
+            const jarBtn = document.getElementById('star-jar-btn');
+            jarBtn.classList.remove('animate-jar');
+            void jarBtn.offsetWidth; // trigger reflow
+            jarBtn.classList.add('animate-jar');
+
+            const wish = starWishes[Math.floor(Math.random() * starWishes.length)];
+            selectedWish = wish;
+
+            document.getElementById('star-note-tag').textContent = wish.tag;
+            document.getElementById('star-note-title').textContent = wish.title;
+            document.getElementById('star-note-desc').textContent = wish.desc;
+
+            const waBtn = document.getElementById('copy-wa-btn');
+            waBtn.classList.remove('hidden');
+            document.getElementById('copy-wa-label').textContent = "Salin & Tagih ke Oki via WA";
+
+            playNoteSequence([659.25, 783.99, 1046.5]);
+            const rect = jarBtn.getBoundingClientRect();
+            spawnConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 26);
+        }
+
+        function copyWishForWA() {
+            if (!selectedWish) return;
+            const msg = `Hai Oki! 🐰✨ Aku baru ambil bintang dari Toples 2027:\n*${selectedWish.title}*\n"${selectedWish.desc}"\n\nSah ya, siap ditagih di tahun 2027! 💖`;
+
+            const textarea = document.createElement('textarea');
+            textarea.value = msg;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                document.getElementById('copy-wa-label').textContent = "✅ Tersalin! Tinggal Paste ke WA Oki!";
+                playNoteSequence([783.99, 1046.5]);
+            } catch (e) {
+                document.getElementById('copy-wa-label').textContent = "📸 Screenshot layar ini buat ditagih ke Oki!";
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // =====================================================================
+        // 6. STICKY NOTES INTERAKTIF
+        // =====================================================================
+        function toggleStickyNote(el) {
+            const preview = el.querySelector('.note-preview');
+            const full = el.querySelector('.note-full');
+            const isHidden = full.classList.contains('hidden');
+
+            if (isHidden) {
+                preview.classList.add('hidden');
+                full.classList.remove('hidden');
+                playNoteSequence([587.33, 783.99]);
+            } else {
+                full.classList.add('hidden');
+                preview.classList.remove('hidden');
+            }
+        }
+
+        // =====================================================================
+        // 7. LILIN HARAPAN 2027 (BLOW & RELIGHT CANDLE)
+        // =====================================================================
+        let candleLit = true;
+
+        function blowCandle() {
+            if (!candleLit) return;
+            candleLit = false;
+
+            document.getElementById('candle-flame').classList.add('hidden');
+            document.getElementById('candle-glow').classList.add('hidden');
+            document.getElementById('candle-smoke').classList.remove('hidden');
+            document.getElementById('cake-instruction').textContent = "Horeee! Lilin tahun baru 2027 sudah ditiup! ✨";
+            document.getElementById('final-wish-reveal').classList.remove('hidden');
+
+            playNoteSequence([523.25, 659.25, 783.99, 987.77, 1046.5]);
+            triggerFireworksBurst();
+        }
+
+        function relightCandle() {
+            candleLit = true;
+            document.getElementById('candle-flame').classList.remove('hidden');
+            document.getElementById('candle-glow').classList.remove('hidden');
+            document.getElementById('candle-smoke').classList.add('hidden');
+            document.getElementById('cake-instruction').innerHTML =
+                "Lilin menyala lagi! Buat harapan baru lalu <b>tap api lilinnya</b> untuk meniup!";
+            document.getElementById('final-wish-reveal').classList.add('hidden');
+            playNoteSequence([659.25, 880]);
+        }
+
+        // =====================================================================
+        // 8. CANVAS KEMBANG API LEMBUT & KONFETI BINTANG/HATI
+        // =====================================================================
+        const canvas = document.getElementById('celebration-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const colors = ['#FF7597', '#FFD6E0', '#F4A261', '#FFF3B0', '#52B788', '#7FB3D5'];
+
+        class ConfettiParticle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 5.5 + 1.5;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed - 2;
+                this.gravity = 0.08;
+                this.drag = 0.96;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.01;
+                this.size = Math.random() * 5 + 3.5;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.type = ['circle', 'star', 'heart'][Math.floor(Math.random() * 3)];
+            }
+
+            update() {
+                this.vx *= this.drag;
+                this.vy *= this.drag;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.alpha);
+                ctx.fillStyle = this.color;
+                ctx.translate(this.x, this.y);
+
+                if (this.type === 'heart') {
+                    const s = this.size * 0.85;
+                    ctx.beginPath();
+                    ctx.moveTo(0, s / 4);
+                    ctx.bezierCurveTo(0, 0, -s, 0, -s, s / 2);
+                    ctx.bezierCurveTo(-s, s, 0, s * 1.4, 0, s * 1.7);
+                    ctx.bezierCurveTo(0, s * 1.4, s, s, s, s / 2);
+                    ctx.bezierCurveTo(s, 0, 0, 0, 0, s / 4);
+                    ctx.fill();
+                } else if (this.type === 'star') {
+                    ctx.beginPath();
+                    for (let i = 0; i < 5; i++) {
+                        ctx.lineTo(Math.cos((18 + i * 72) * Math.PI / 180) * this.size * 1.2,
+                                   -Math.sin((18 + i * 72) * Math.PI / 180) * this.size * 1.2);
+                        ctx.lineTo(Math.cos((54 + i * 72) * Math.PI / 180) * this.size * 0.5,
+                                   -Math.sin((54 + i * 72) * Math.PI / 180) * this.size * 0.5);
+                    }
+                    ctx.closePath();
+                    ctx.fill();
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                ctx.restore();
+            }
+        }
+
+        function spawnConfetti(x, y, count = 28) {
+            for (let i = 0; i < count; i++) {
+                particles.push(new ConfettiParticle(x, y));
+            }
+        }
+
+        function triggerFireworksBurst() {
+            playNoteSequence([523.25, 659.25, 783.99, 1046.5]);
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const rx = Math.random() * (window.innerWidth * 0.7) + window.innerWidth * 0.15;
+                    const ry = Math.random() * (window.innerHeight * 0.5) + window.innerHeight * 0.15;
+                    spawnConfetti(rx, ry, 32);
+                }, i * 200);
+            }
+        }
+
+        function loopParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].alpha <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+            requestAnimationFrame(loopParticles);
+        }
+
+        window.onload = function() {
+            loopParticles();
+        };
+    </script>
+</body>
+</html>
